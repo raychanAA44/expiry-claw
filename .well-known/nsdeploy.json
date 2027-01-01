@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "expiry_claw",
+      "front_man": "expiry_claw",
+      "aliases": [
+        "expiry_claw"
+      ],
+      "url": "expiry_claw"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
