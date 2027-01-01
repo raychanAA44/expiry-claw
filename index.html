@@ -3,16 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ExpiryClaw ranks AI credits by expiry urgency and emits a spend-before-expiry action plan. Deterministic triage only: it never spends or charges.">
 <title>ExpiryClaw — spend AI credits before they expire</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:4rem auto;padding:0 1rem;line-height:1.6;color:#111}a{color:#0969da}</style>
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="assistant.css">
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2.5rem auto;padding:0 1rem;line-height:1.6;color:#111}
+a{color:#0969da}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid #d0d7de;padding:.35rem .5rem;text-align:left}
+textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem}
+button{padding:.45rem 1rem;cursor:pointer}
+.muted{color:#555}
+#agent-app{--ns-primary:#7c2d12;--ns-accent:#7c2d12}
+</style>
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
 </head>
 <body>
 <h1>ExpiryClaw</h1>
-<p>Stop AI credits expiring unused. ExpiryClaw is an OpenClaw skill that reads a credit wallet, ranks assets by expiry urgency, and emits a spend-before-expiry action plan — so your agent spends them before the deadline instead of losing them silently.</p>
+<p>Stop AI credits expiring unused. ExpiryClaw reads a credit wallet, ranks assets by expiry urgency, and emits a spend-before-expiry action plan — so you use them before the deadline instead of losing them silently.</p>
+<p class="muted">Deterministic triage only: this page never spends, charges, or holds credentials. Values in USD are visitor estimates, not vendor quotes. Paid or public steps need human approval first, then a vendor-balance re-read to prove completion.</p>
 <ul>
 <li><a href="SKILL.md">Read the skill (SKILL.md)</a></li>
 <li><a href="demo.mp4">Watch the demo (demo.mp4)</a></li>
 <li><a href="https://github.com/raychanAA44/expiry-claw">Source on GitHub</a></li>
+<li>Agent manifest: <a href="agent-manifest.json">agent-manifest.json</a> · Network: <a href="expiry_claw.network.json">expiry_claw.network.json</a></li>
 </ul>
+
+<section aria-labelledby="wallet-heading">
+<h2 id="wallet-heading">Credit wallet</h2>
+<p class="muted">Demo wallet (mock data) is loaded below. Paste your own wallet JSON — a list of entries with name, balance, expires (YYYY-MM-DD or null), value_usd and use_hint — then run the triage. Nothing leaves this page except what you send to the assistant's LLM provider below.</p>
+<label for="wallet-json">Wallet JSON</label>
+<textarea id="wallet-json" rows="12" spellcheck="false"></textarea>
+<p><button id="triage-button" type="button">Run triage</button> <span id="wallet-status" role="status"></span></p>
+<div id="triage-result"></div>
+</section>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask ExpiryClaw</h2>
+  <p>The assistant can rank the wallet above by expiry urgency, build a spend-before-expiry plan, and total the value at risk. It never spends or charges anything.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
 </body>
 </html>
