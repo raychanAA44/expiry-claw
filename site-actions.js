@@ -10,7 +10,7 @@ const entrySchema = {
   properties: {
     name: { type: "string", minLength: 1, maxLength: 120, description: "Credit name, e.g. Inference API credits." },
     balance: { type: "string", maxLength: 60, description: "Balance as shown by the vendor, e.g. $100 or 50,000 credits." },
-    expires: { type: ["string", "null"], description: "Expiry date YYYY-MM-DD, or null for no expiry." },
+    expires: { type: "string", format: "date", description: "Expiry date YYYY-MM-DD. Omit for no expiry." },
     value_usd: { type: "number", minimum: 0, description: "Visitor-estimated USD value. An estimate, not a vendor quote." },
     use_hint: { type: "string", maxLength: 200, description: "What the visitor plans to use it for." },
   },
